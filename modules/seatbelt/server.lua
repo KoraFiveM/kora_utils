@@ -42,7 +42,7 @@ local function consumeUse(src, item, uses)
     local info = {}
     for key, value in pairs(item.info or {}) do info[key] = value end
     info.uses = uses - 1
-    local ok = exports['qb-inventory']:SetItemData(src, 'harness', 'info', info, item.slot)
+    local ok = Kora.bridge.setItemInfo(src, 'harness', info, item.slot)
     return ok == true, info.uses
 end
 
