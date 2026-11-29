@@ -1,6 +1,5 @@
 fx_version 'cerulean'
 game 'gta5'
-dependency 'kora_lib'
 provide 'qb-smallresources'
 lua54 'yes'
 use_experimental_fxv2_oal 'yes'
