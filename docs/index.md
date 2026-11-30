@@ -22,7 +22,7 @@ cosmetic one.
 
 ## Requirements
 
-- [kora_lib](https://korafivem.github.io/kora_lib/) — this resource loads `@kora_lib/init.lua` for `Kora.cache.ped()` and `Kora.notify`
+- [kora_lib](https://github.com/KoraFiveM/kora_lib) — this resource loads `@kora_lib/init.lua` for `Kora.cache.ped()` and `Kora.notify`
 
 ## Installation
 
@@ -208,9 +208,9 @@ integer-vs-integer.
 
 Part of the [Kora](https://github.com/KoraFiveM) resource set:
 
-- [kora_lib](https://korafivem.github.io/kora_lib/) — shared helper library
-- [kora_sql](https://korafivem.github.io/kora_sql/) — database driver
-- [kora_core](https://korafivem.github.io/kora_core/) — framework core
-- [kora_inventory](https://korafivem.github.io/kora_inventory/) — headless inventory
-- [kora_target](https://korafivem.github.io/kora_target/) — targeting/interaction
+- [kora_lib](https://github.com/KoraFiveM/kora_lib) — shared helper library
+- [kora_sql](https://github.com/KoraFiveM/kora_sql) — database driver
+- [kora_core](https://github.com/KoraFiveM/kora_core) — framework core
+- [kora_inventory](https://github.com/KoraFiveM/kora_inventory) — headless inventory
+- [kora_target](https://github.com/KoraFiveM/kora_target) — targeting/interaction
 - [full resource list ↗](https://github.com/orgs/KoraFiveM/repositories)
