@@ -9,14 +9,22 @@
 
 # kora_utils
 
-Documentation lives in [`docs/`](docs/index.md) (start with `docs/index.md`).
+A bundle of small always-on world and player tweaks for the Kora framework, built on kora_lib and sharing one tick coordinator: idle-camera kill, weapon-wheel removal, wanted-level suppression, zeroed health regen, crouch, seatbelt/harness, world depop, and weapon/vehicle blacklists.
 
-## Install
+Documentation lives in [`docs/`](docs/index.md) (start with `docs/index.md`; features in `docs/features.md`).
 
-1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
-2. Make sure its dependencies start first: `kora_lib`, `kora_core`, `kora_inventory`.
-3. Add `ensure kora_utils` to your `server.cfg`.
+## Requirements
+
+`kora_lib`, `kora_core`, `kora_inventory`.
+
+## Installation
+
+The normal install path is the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe). Manually, ensure the dependencies above first, then `ensure kora_utils`.
 
 ## Configuration
 
-Settings live in `config.lua`. Debug output is off by default.
+Settings live in `config.lua` (`Config.idleCamera`, `Config.weaponWheel`, `Config.wantedLevel`, `Config.healthRegen`, `Config.crouch`, `Config.blacklist`, `Config.worldDepop`, `Config.seatbelt`, ...). Debug output is off by default.
+
+## Licence
+
+GPL-3.0, see [LICENSE](LICENSE).
