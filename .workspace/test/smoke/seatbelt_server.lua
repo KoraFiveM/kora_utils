@@ -1,6 +1,6 @@
 local dir = debug.getinfo(1,'S').source:match('@?(.*/)')
-local root=dir..'../../'
-local h=dofile(root..'test/harness.lua')
+local root=dir..'../../../'
+local h=dofile(root..'.workspace/test/harness.lua')
 local events, lifecycle, callbacks, messages, timeouts={}, {}, {}, {}, {}
 local clock, vehicle, body, bucket, kind = 0, 70, 1000, 0, 'automobile'
 local item, usable, writes, removals, failWrite, duringWrite

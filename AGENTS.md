@@ -45,8 +45,8 @@ client/core.lua                 -- the tick coordinator (Small.on*)
 client/util.lua                 -- Small.hash / Small.hashSet
 modules/<feature>/client.lua    -- one folder per feature
 modules/<feature>/server.lua    -- only where a feature needs server authority
-test/{harness,mocks,run.sh}     -- copied/adapted from kora_lib's suite
-test/smoke/<name>.lua           -- one per module with real logic
+.workspace/test/{harness,mocks,run.sh} -- copied/adapted from kora_lib's suite
+.workspace/test/smoke/<name>.lua -- one per module with real logic
 ```
 `fxmanifest.lua` lists every file explicitly, never globbed — `core.lua` and
 `util.lua` MUST load before any module that uses them, and an alphabetical glob
@@ -61,7 +61,7 @@ would load `blacklist` first. Same discipline as kora_lib's own manifest.
    `Small.onFrame`, everything else through `Small.onInterval`/`Small.onSpawn`.
 4. Add the file(s) to `fxmanifest.lua` in the right order.
 5. If the feature has branching logic (not just unconditional native calls), add
-   `test/smoke/<feature>.lua` in the SAME change — mirror the existing tests'
+   `.workspace/test/smoke/<feature>.lua` in the SAME change — mirror the existing tests'
    mock-install + dofile + step/fire shape.
 6. Update the matching page in `docs/` (see Documentation below).
 
@@ -75,8 +75,8 @@ would load `blacklist` first. Same discipline as kora_lib's own manifest.
   seconds, so a 1s tick is already generous.
 
 ## Testing
-`test/run.sh` runs every `test/smoke/*.lua` under plain Lua (no busted). Mocks
-(`test/mocks.lua`) follow kora_lib's convention: `CreateThread` resumes a thread
+`.workspace/test/run.sh` runs every `.workspace/test/smoke/*.lua` under plain Lua (no busted). Mocks
+(`.workspace/test/mocks.lua`) follow kora_lib's convention: `CreateThread` resumes a thread
 once, `handle.step()` resumes suspended tick loops one more iteration, and
 `handle.fire(name, ...)` dispatches a lifecycle event. Only the natives the
 tested modules actually call are mocked — a new native dependency should surface
@@ -107,7 +107,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 

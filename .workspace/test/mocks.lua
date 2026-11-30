@@ -1,7 +1,7 @@
 local M = {}
 
 ---Installs mocked globals into _G and returns a handle for driving/inspecting
----the simulated runtime. Mirrors kora_lib/test/mocks.lua's shape (step/fire) so the
+---the simulated runtime. Mirrors kora_lib/.workspace/test/mocks.lua's shape (step/fire) so the
 ---one-shot-thread convention is the same across both test suites.
 function M.install()
     local threads = {}

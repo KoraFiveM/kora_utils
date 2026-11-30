@@ -1,5 +1,5 @@
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)')
-local root = scriptDir .. '../../'
+local root = scriptDir .. '../../../'
 local events, provided, thread, waits, owner = {}, {}, nil, {}, 'jobres'
 function GetCurrentResourceName() return 'kora_utils' end
 function GetInvokingResource() return owner end
@@ -7,7 +7,7 @@ function AddEventHandler(name, fn) events[name]=fn end
 function exports(name, fn) provided[name]=fn end
 function CreateThread(fn) assert(not thread, 'one loop only'); thread=coroutine.create(fn); coroutine.resume(thread) end
 function Wait(ms) waits[#waits+1]=ms; coroutine.yield() end
-Kora = {compat=dofile(dofile(root .. 'test/resource_path.lua')(root, 'kora_lib') .. 'compat/provider.lua')()}
+Kora = {compat=dofile(dofile(root .. '.workspace/test/resource_path.lua')(root, 'kora_lib') .. 'compat/provider.lua')()}
 local logged = {}
 Kora.logging = setmetatable({}, {__index=function(_, level)
  return function(event, message, fields) logged[#logged+1]={level=level, event=event, message=message, fields=fields}; return true end

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs every smoke test under test/smoke/ with plain Lua (no busted/luarocks
+# Runs every smoke test under .workspace/test/smoke/ with plain Lua (no busted/luarocks
 # dependency) and exits non-zero if any of them failed.
 set -uo pipefail
 
@@ -17,6 +17,6 @@ for file in "$dir"/smoke/*.lua; do
 done
 
 echo "== no_raw_print =="
-(cd "$dir/.." && "${lua_bin:-lua}" test/no_raw_print.lua) || status=1
+(cd "$dir/../.." && "${lua_bin:-lua}" .workspace/test/no_raw_print.lua) || status=1
 
 exit "$status"

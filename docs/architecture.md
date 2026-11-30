@@ -20,7 +20,7 @@ Client features schedule work through `client/core.lua` instead of each running 
 1. Add a `Config.<feature>` section.
 2. Create `modules/<feature>/client.lua` (and `server.lua` if the client could cheat), returning early when disabled.
 3. List the file explicitly in `fxmanifest.lua` after `client/core.lua` and `client/util.lua`. Files are never globbed.
-4. Add `test/smoke/<feature>.lua` for branching logic.
+4. Add `.workspace/test/smoke/<feature>.lua` for branching logic.
 5. Update these docs.
 
 ## Layout
@@ -30,6 +30,6 @@ config.lua              shared Config
 client/                 core, util, compat (controls), hud (HUD/density/ammo)
 server/timedjobs.lua    timed jobs exports
 modules/<name>/         client.lua, and server.lua for blacklist and seatbelt
-test/                   harness and smoke tests
+.workspace/test/        harness and smoke tests
 tests/                  kora_qa feature file
 ```

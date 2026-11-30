@@ -1,5 +1,5 @@
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)')
-local root = scriptDir .. '../../'
+local root = scriptDir .. '../../../'
 local frame, events, provided, hidden, density, ammo, owner, anim = nil, {}, {}, {}, {}, {}, 'hudres', false
 local scheduledFrames = 0
 function GetCurrentResourceName() return 'kora_utils' end
@@ -18,7 +18,7 @@ function SetScenarioPedDensityMultiplierThisFrame(a, b) density.scenario={a,b} e
 local frameActive = false
 Small = { onFrame=function(fn) scheduledFrames=scheduledFrames+1; frame=fn; frameActive=true
  return function(on) frameActive = on ~= false end end }
-Kora = {compat=dofile(dofile(root .. 'test/resource_path.lua')(root, 'kora_lib') .. 'compat/provider.lua')(), cache={ped=function() return 1 end}}
+Kora = {compat=dofile(dofile(root .. '.workspace/test/resource_path.lua')(root, 'kora_lib') .. 'compat/provider.lua')(), cache={ped=function() return 1 end}}
 dofile(root .. 'client/hud.lua')
 local function legacy(name)
  local fn; events['__cfx_export_qb-smallresources_'..name](function(value) fn=value end); return fn

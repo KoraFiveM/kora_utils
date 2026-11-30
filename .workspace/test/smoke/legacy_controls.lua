@@ -1,5 +1,5 @@
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)')
-local root = scriptDir .. '../../'
+local root = scriptDir .. '../../../'
 local frame, events, provided, calls, owner = nil, {}, {}, {}, 'radial'
 function GetCurrentResourceName() return 'kora_utils' end
 function GetInvokingResource() return owner end
@@ -9,7 +9,7 @@ function DisableControlAction(group, control, disabled) calls[#calls+1]={group,c
 local frameActive = false
 Small = { onFrame=function(fn) assert(not frame, 'one coordinator registration'); frame=fn; frameActive=true
  return function(on) frameActive = on ~= false end end }
-Kora = {compat=dofile(dofile(root .. 'test/resource_path.lua')(root, 'kora_lib') .. 'compat/provider.lua')()}
+Kora = {compat=dofile(dofile(root .. '.workspace/test/resource_path.lua')(root, 'kora_lib') .. 'compat/provider.lua')()}
 dofile(root .. 'client/compat.lua')
 local function legacy(name)
  local fn; events['__cfx_export_qb-smallresources_'..name](function(value) fn=value end); return fn
