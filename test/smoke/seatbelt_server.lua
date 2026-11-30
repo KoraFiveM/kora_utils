@@ -23,7 +23,12 @@ function TriggerClientEvent(name,target,...) messages[#messages+1]={name=name,ta
 function RegisterNetEvent(name,fn) events[name]=fn end
 function AddEventHandler(name,fn) lifecycle[name]=fn end
 function GetCurrentResourceName() return 'kora_utils' end
-Kora={callback={register=function(name,fn) callbacks[name]=fn end}}
+Kora={callback={register=function(name,fn) callbacks[name]=fn end},bridge={setItemInfo=function(src,name,value,slot)
+ assert(src==1 and name=='harness' and slot==3)
+ if duringWrite then duringWrite() end
+ if failWrite then return false end
+ writes=writes+1; item.info=value;item.metadata={uses=value.uses,label=value.label};return true
+end}}
 exports={kora_core={
  getItemBySlot=function(_,src,slot) return src==1 and item and slot==item.slot and item end,
  getItemsByName=function(_,src,name) assert(name=='harness');return (src==1 and item) and {item} or {} end,
@@ -33,12 +38,7 @@ exports={kora_core={
   if failWrite then return false end
   removals=removals+1;item=nil;return true
  end,
-},['qb-inventory']={SetItemData=function(_,src,name,key,value,slot)
- assert(src==1 and name=='harness' and key=='info' and slot==3)
- if duringWrite then duringWrite() end
- if failWrite then return false end
- writes=writes+1; item.info=value;item.metadata={uses=value.uses,label=value.label};return true
-end}}
+}}
 dofile(root..'modules/seatbelt/server.lua')
 local function fire(name,...) source=1;events[name](...) end
 local function begin(uses)

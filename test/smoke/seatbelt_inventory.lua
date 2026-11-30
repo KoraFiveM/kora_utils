@@ -31,7 +31,7 @@ local core={
 exports=setmetatable({kora_core=core},{__call=function() end})
 dofile(inv..'config.lua');dofile(inv..'shared.lua');Config.kora_inventory.cash.asItem=false
 dofile(inv..'server.lua');dofile(inv..'server/compat/qb.lua')
-exports['qb-inventory']={SetItemData=function(_,...) return KoraInventory.compat.qb.SetItemData(...) end}
+Kora.bridge={setItemInfo=function(src,name,info,slot) return KoraInventory.compat.qb.SetItemData(src,name,'info',info,slot) end}
 Config.HarnessUses=20;Config.seatbelt={enabled=true,equipDuration=5000,actionLifetime=30000,crashCooldown=1000}
 dofile(resource..'modules/seatbelt/server.lua')
 usable(1,{slot=3});now=5000
