@@ -1,5 +1,5 @@
-local dir=debug.getinfo(1,'S').source:match('@?(.*/)');local root=dir..'../../'
-local h=dofile(root..'test/harness.lua')
+local dir=debug.getinfo(1,'S').source:match('@?(.*/)');local root=dir..'../../../'
+local h=dofile(root..'.workspace/test/harness.lua')
 local events,commands,exportsNative,frames,serverEvents,localEvents,controls={},{},{},{},{},{},{}
 local vehicle,speed,body,clock,dead=70,60,1000,1000,false
 local change,progressCallback,progress=true,nil,nil
@@ -35,7 +35,7 @@ function GetEntityHealth() return health end
 function SetEntityHealth(_,value) health=value end
 function SetVehicleEngineOn() end
 LocalPlayer={state=setmetatable({}, {__index={set=function(self,key,value) self[key]=value;busyWrites[#busyWrites+1]={key,value} end}})}
-Kora={compat=dofile(dofile(root..'test/resource_path.lua')(root,'kora_lib')..'compat/provider.lua')(),
+Kora={compat=dofile(dofile(root..'.workspace/test/resource_path.lua')(root,'kora_lib')..'compat/provider.lua')(),
  cache={ped=function() return 10 end,onChange=function(_,fn) change=fn end,vehicle=function() return vehicle end},
  progressbar={start=function() if progressCallback then progressCallback() end;return completed end,cancel=function() end},
  callback={trigger=function(name,...) callbackCalls[#callbackCalls+1]=name

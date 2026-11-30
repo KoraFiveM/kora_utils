@@ -1,4 +1,4 @@
-local root = (debug.getinfo(1, 'S').source:match('@?(.*/)') or './') .. '../../'
+local root = (debug.getinfo(1, 'S').source:match('@?(.*/)') or './') .. '../../../'
 local tasks, calls, frames, starHides = {}, {}, {}, 0
 local ped = 42
 Kora = { cache = { ped = function() return ped end, playerId = function() return 0 end } }
