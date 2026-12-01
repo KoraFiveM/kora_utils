@@ -18,9 +18,9 @@
       "modules/worlddepop/client.lua"
     ],
     "server": [
-      "kora_versioncheck.lua",
       "modules/blacklist/server.lua",
       "modules/seatbelt/server.lua",
+      "server/kora_versioncheck.lua",
       "server/timedjobs.lua"
     ],
     "shared": [
