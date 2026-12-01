@@ -11,7 +11,7 @@
 
 A bundle of small always-on world and player tweaks for the Kora framework, built on kora_lib and sharing one tick coordinator: idle-camera kill, weapon-wheel removal, wanted-level suppression, zeroed health regen, crouch, seatbelt/harness, world depop, and weapon/vehicle blacklists.
 
-Documentation lives in [`docs/`](docs/index.md) (start with `docs/index.md`; features in `docs/features.md`).
+Documentation lives in [`.workspace/docs/`](.workspace/docs/index.md) (start with `index.md`; features in `features.md`).
 
 ## Requirements
 

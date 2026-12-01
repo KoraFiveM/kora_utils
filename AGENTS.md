@@ -63,7 +63,7 @@ would load `blacklist` first. Same discipline as kora_lib's own manifest.
 5. If the feature has branching logic (not just unconditional native calls), add
    `.workspace/test/smoke/<feature>.lua` in the SAME change — mirror the existing tests'
    mock-install + dofile + step/fire shape.
-6. Update the matching page in `docs/` (see Documentation below).
+6. Update the matching page in `.workspace/docs/` (see Documentation below).
 
 ## Native cadence rules of thumb
 - Per-frame (`onFrame`): only natives with a `...ThisFrame` name or a control
@@ -99,11 +99,11 @@ The QBCore backwards-compatibility implementation explicitly added `modules/seat
 
 ## Documentation
 
-User-facing documentation lives in `docs/` (Markdown, published via the Kora Docusaurus site, kora_docs_next). Read `docs/index.md` first (it has a documentation map). Layout: `installation.md` (dependencies, setup), `how-to-use.md` (coordinator, feature catalogue, seatbelt), `commands.md` (commands and keybinds), `api/` (`index.md` plus one page per export group: legacy-controls-hud, seatbelt-exports, timed-jobs), and topic pages (`features.md`, `configuration.md`, `events.md`, `items.md`, `architecture.md`, `troubleshooting.md`). Exports belong in `api/`, not a separate page.
+User-facing documentation lives in `.workspace/docs/` (Markdown, published via the Kora Docusaurus site, kora_docs_next). Read `.workspace/docs/index.md` first (it has a documentation map). Layout: `installation.md` (dependencies, setup), `how-to-use.md` (coordinator, feature catalogue, seatbelt), `commands.md` (commands and keybinds), `api/` (`index.md` plus one page per export group: legacy-controls-hud, seatbelt-exports, timed-jobs), and topic pages (`features.md`, `configuration.md`, `events.md`, `items.md`, `architecture.md`, `troubleshooting.md`). Exports belong in `api/`, not a separate page.
 
-When you add, change, or remove a feature, config option, command, export, event, item, permission, or database table/column, update the matching page in `docs/` in the same change. Keep docs accurate to the code; do not document behaviour that does not exist.
+When you add, change, or remove a feature, config option, command, export, event, item, permission, or database table/column, update the matching page in `.workspace/docs/` in the same change. Keep docs accurate to the code; do not document behaviour that does not exist.
 
-Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`/`slug`), relative links only between docs pages, assets inside `docs/`, fenced code blocks with a language, and no raw `<`, `>`, `{`, `}` outside code (pages are parsed as MDX). The release version comes from `fxmanifest.lua`'s `version` field.
+Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`/`slug`), relative links only between docs pages, assets inside `.workspace/docs/`, fenced code blocks with a language, and no raw `<`, `>`, `{`, `}` outside code (pages are parsed as MDX). The release version comes from `fxmanifest.lua`'s `version` field.
 
 ## Shared contribution standards
 
@@ -112,3 +112,5 @@ the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 
 Copyright © 2026 Kora Framework (new contribution guidance).
+
+Release notes live in `.workspace/patchnotes.md` and `.workspace/CHANGELOG.md`; the version check is `server/kora_versioncheck.lua`.

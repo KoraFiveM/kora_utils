@@ -50,4 +50,4 @@ The resource provides `qb-smallresources`, so remove the original resource. `hea
 
 ## Tests
 
-`.workspace/test/run.sh` runs `.workspace/test/smoke/*.lua` under plain Lua. Manual scenarios are in `tests/checklist-core-and-libraries.feature` for `kora_qa`.
+`.workspace/test/run.sh` runs `.workspace/test/smoke/*.lua` under plain Lua. Manual scenarios are in `.workspace/qa/checklist-core-and-libraries.feature` for `kora_qa`.
