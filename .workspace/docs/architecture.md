@@ -31,6 +31,5 @@ client/                 core, util, compat (controls), hud (HUD/density/ammo)
 server/timedjobs.lua    timed jobs exports
 modules/<name>/         client.lua, and server.lua for blacklist and seatbelt
 .workspace/test/        harness and smoke tests
-.workspace/qa/           kora_qa feature file
 .workspace/docs/         documentation
 ```
