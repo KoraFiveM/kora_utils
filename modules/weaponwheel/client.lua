@@ -1,4 +1,6 @@
-if not Config.weaponWheel.disable then return end
+if not Config.weaponWheel.disable then
+    return
+end
 
 if Config.weaponWheel.blockAutoSwap then
     Small.onSpawn(function()

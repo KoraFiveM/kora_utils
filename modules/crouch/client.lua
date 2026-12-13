@@ -1,4 +1,6 @@
-if not Config.crouch.enabled then return end
+if not Config.crouch.enabled then
+    return
+end
 
 -- Prone movement is read from key mappings; controller sticks are read from the prone
 -- frame task only (config.proneControllerSupport).
@@ -85,7 +87,9 @@ local setFrameActive = Small.onFrame(function()
     if not blockStock then
         DisableControlAction(0, 36, true)
     end
-    if stance ~= 'prone' then return end
+    if stance ~= 'prone' then
+        return
+    end
 
     DisableControlAction(0, 21, true)
     DisableControlAction(0, 22, true)
@@ -133,7 +137,9 @@ local function startTick()
     local myId = tickId
 
     local function tick()
-        if tickId ~= myId or stance == 'standing' then return end
+        if tickId ~= myId or stance == 'standing' then
+            return
+        end
 
         local ped = PlayerPedId()
         if not canChangeStance(ped) then
@@ -159,7 +165,9 @@ end
 -- Applies the current forward/backward key state to the prone animation. Called
 -- on key press/release and by its own step timer; never polls.
 syncProne = function()
-    if stance ~= 'prone' then return end
+    if stance ~= 'prone' then
+        return
+    end
 
     stepToken = stepToken + 1
     local ped = PlayerPedId()
@@ -194,7 +202,9 @@ local function restoreWalkStyle(ped)
 
     local savedWalk = LocalPlayer and LocalPlayer.state and LocalPlayer.state['kora_emotemenu:walk']
     if savedWalk and GetResourceState('kora_emotemenu') == 'started' then
-        pcall(function() exports.kora_emotemenu:setWalk(savedWalk, true) end)
+        pcall(function()
+            exports.kora_emotemenu:setWalk(savedWalk, true)
+        end)
     end
 end
 
@@ -210,7 +220,9 @@ local function releaseAssets()
 end
 
 local function stopProneAnimation(ped)
-    if not proneAnimationLoaded then return end
+    if not proneAnimationLoaded then
+        return
+    end
     StopAnimTask(ped, config.proneAnimDict, config.proneForwardAnim, -4.0)
     StopAnimTask(ped, config.proneAnimDict, config.proneBackwardAnim, -4.0)
     proneMotion = nil
@@ -245,9 +257,11 @@ end
 
 local function crouch(ped)
     refreshEmote()
-    if not canChangeStance(ped)
+    if
+        not canChangeStance(ped)
         or not loadClipset(config.crouchClipset)
-        or not loadClipset(config.crouchStrafeClipset) then
+        or not loadClipset(config.crouchStrafeClipset)
+    then
         return false
     end
 
@@ -269,18 +283,37 @@ end
 
 local function prone(ped)
     refreshEmote()
-    if not canChangeStance(ped) then return false end
+    if not canChangeStance(ped) then
+        return false
+    end
     local dict = Kora.stream.loadAnimDict(config.proneAnimDict)
-    if dict == false then return false end
+    if dict == false then
+        return false
+    end
     proneAnimationLoaded = true
 
     clearStockStance(ped)
     ResetPedMovementClipset(ped, 0.25)
     ResetPedStrafeClipset(ped)
     local coords = GetEntityCoords(ped)
-    TaskPlayAnimAdvanced(ped, config.proneAnimDict, config.proneForwardAnim,
-        coords.x, coords.y, coords.z, 0.0, 0.0, GetEntityHeading(ped),
-        8.0, -8.0, -1, 2, 1.0, false, false)
+    TaskPlayAnimAdvanced(
+        ped,
+        config.proneAnimDict,
+        config.proneForwardAnim,
+        coords.x,
+        coords.y,
+        coords.z,
+        0.0,
+        0.0,
+        GetEntityHeading(ped),
+        8.0,
+        -8.0,
+        -1,
+        2,
+        1.0,
+        false,
+        false
+    )
     proneMotion = 'idle'
     proneStepEndsAt = 0
     stance = 'prone'
@@ -293,9 +326,24 @@ end
 
 playProneIdle = function(ped, clip)
     local coords = GetEntityCoords(ped)
-    TaskPlayAnimAdvanced(ped, config.proneAnimDict, clip,
-        coords.x, coords.y, coords.z, 0.0, 0.0, GetEntityHeading(ped),
-        8.0, -8.0, -1, 2, 1.0, false, false)
+    TaskPlayAnimAdvanced(
+        ped,
+        config.proneAnimDict,
+        clip,
+        coords.x,
+        coords.y,
+        coords.z,
+        0.0,
+        0.0,
+        GetEntityHeading(ped),
+        8.0,
+        -8.0,
+        -1,
+        2,
+        1.0,
+        false,
+        false
+    )
     proneMotion = 'idle'
     proneStepEndsAt = 0
 end
@@ -314,7 +362,9 @@ local function inVehicle()
 end
 
 local function clearStealth()
-    if inVehicle() then return end
+    if inVehicle() then
+        return
+    end
     local ped = PlayerPedId()
     if GetPedStealthMovement(ped) then
         clearStockStance(ped)
@@ -327,7 +377,9 @@ end
 -- may apply it a frame or two later) instead of disabling control 36 every frame.
 local STOCK_DUCK_RECHECKS = { 0, 50, 150 }
 local function suppressStockDuck()
-    if stockDuckMode ~= 'event' then return end
+    if stockDuckMode ~= 'event' then
+        return
+    end
     for i = 1, #STOCK_DUCK_RECHECKS do
         SetTimeout(STOCK_DUCK_RECHECKS[i], clearStealth)
     end
@@ -347,7 +399,9 @@ Kora.keybind.add({
     description = Kora.lang('toggle_crouch_prone'),
     defaultKey = config.keybind,
     onPressed = function()
-        if keyHeld then return end
+        if keyHeld then
+            return
+        end
         keyHeld = true
         suppressStockDuck()
         refreshFrame()
@@ -356,7 +410,9 @@ Kora.keybind.add({
 
         Small.once(function()
             Wait(config.holdDuration)
-            if not keyHeld or pressId ~= currentPress then return end
+            if not keyHeld or pressId ~= currentPress then
+                return
+            end
             if prone(PlayerPedId()) then
                 heldPressId = currentPress
             end
@@ -423,7 +479,9 @@ end
 -- An emote takes over the ped: stand up the moment it starts instead of
 -- noticing on the next poll. The flag also replaces a per-frame statebag read.
 AddStateBagChangeHandler(EMOTE_KEY, nil, function(bagName, _, value)
-    if bagName ~= ('player:%d'):format(GetPlayerServerId(PlayerId())) then return end
+    if bagName ~= ('player:%d'):format(GetPlayerServerId(PlayerId())) then
+        return
+    end
     emoteActive = value and true or false
     if emoteActive and stance ~= 'standing' then
         stand(PlayerPedId())
@@ -455,7 +513,9 @@ if blockStock then
     -- key was rebound away from LCONTROL). Tighter in 'event' mode since nothing
     -- blocks the control itself there.
     Small.onInterval(stockDuckMode == 'event' and 1500 or 2000, function()
-        if stance ~= 'standing' then return end
+        if stance ~= 'standing' then
+            return
+        end
         clearStealth()
     end)
 end
@@ -473,7 +533,9 @@ Small.onSpawn(function()
 end)
 
 AddEventHandler('onClientResourceStop', function(resource)
-    if resource ~= GetCurrentResourceName() then return end
+    if resource ~= GetCurrentResourceName() then
+        return
+    end
     local ped = PlayerPedId()
     if DoesEntityExist(ped) then
         stand(ped)

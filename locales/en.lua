@@ -2,7 +2,7 @@ return {
     vehicle_blacklist = 'Vehicle Blacklist',
     vehicle_blocked = 'That vehicle is not allowed on this server.',
     weapon_removed = 'Weapon removed',
-    weapon_blocked = 'That weapon isn\'t allowed on this server.',
+    weapon_blocked = "That weapon isn't allowed on this server.",
     toggle_seatbelt = 'Toggle Seatbelt',
     attach_harness = 'Attaching Race Harness',
     remove_harness = 'Removing Race Harness',

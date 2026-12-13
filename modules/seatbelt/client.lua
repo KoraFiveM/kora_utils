@@ -1,4 +1,6 @@
-if not Config.seatbelt.enabled then return end
+if not Config.seatbelt.enabled then
+    return
+end
 
 local seatbelt, harness, harnessUses, busy = false, false, 0, false
 local harnessConfig = Config.seatbelt.harness or {}
@@ -23,9 +25,13 @@ local function reset()
 end
 
 local function allowedVehicle(value)
-    if not value or value == 0 then return nil end
+    if not value or value == 0 then
+        return nil
+    end
     local class = GetVehicleClass(value)
-    if class == 8 or class == 13 or class == 14 then return nil end
+    if class == 8 or class == 13 or class == 14 then
+        return nil
+    end
     return value
 end
 
@@ -33,7 +39,9 @@ local setFrameActive
 
 local function changed(value)
     local current = allowedVehicle(value)
-    if current == vehicle then return end
+    if current == vehicle then
+        return
+    end
     reset()
     vehicle = current
     if vehicle then
@@ -56,7 +64,9 @@ AddEventHandler('onClientResourceStart', function(resource)
 end)
 
 local function toggleSeatbelt()
-    if not vehicle or IsPauseMenuActive() then return end
+    if not vehicle or IsPauseMenuActive() then
+        return
+    end
     if not separateHarness and Config.seatbelt.removeEmptyHarness and harness and harnessUses == 0 then
         TriggerServerEvent('kora_utils:server:removeHarness')
         return
@@ -84,7 +94,9 @@ for name, handler in pairs(compatibilityExports) do
 end
 
 RegisterNetEvent('kora_utils:client:harnessState', function(enabled, uses)
-    if source ~= 65535 then return end
+    if source ~= 65535 then
+        return
+    end
     if enabled == true and vehicle then
         if not harness and not separateHarness then
             seatbelt = true
@@ -100,7 +112,9 @@ RegisterNetEvent('kora_utils:client:harnessState', function(enabled, uses)
 end)
 
 RegisterNetEvent('seatbelt:client:UseHarness', function(item, token)
-    if type(item) ~= 'table' then return end
+    if type(item) ~= 'table' then
+        return
+    end
     if busy or LocalPlayer.state.inv_busy or not vehicle then
         if token ~= nil then
             TriggerServerEvent('kora_utils:server:cancelHarness', token)
@@ -143,7 +157,9 @@ local harnessCommand = harnessConfig.command
 if type(harnessCommand) == 'string' and harnessCommand ~= '' then
     local requesting = false
     RegisterCommand(harnessCommand, function()
-        if requesting or busy or not vehicle or IsPauseMenuActive() then return end
+        if requesting or busy or not vehicle or IsPauseMenuActive() then
+            return
+        end
         requesting = true
         CreateThread(function()
             local ok, result = pcall(Kora.callback.trigger, 'kora_utils:server:toggleHarness')
@@ -182,7 +198,9 @@ setFrameActive = Small.onFrame(function()
         DisableControlAction(27, 75, true)
     end
     local now = GetGameTimer()
-    if now < nextSample then return end
+    if now < nextSample then
+        return
+    end
     local ped = Kora.cache.ped()
     if GetVehiclePedIsIn(ped, false) ~= vehicle or IsEntityDead(ped) then
         changed(nil)
@@ -197,8 +215,11 @@ setFrameActive = Small.onFrame(function()
             local threshold = not (seatbelt or harness) and 60 or (frameBodyChange > 18 and 150 or 200)
             local minimum = not (seatbelt or harness) and 110 or (frameBodyChange > 18 and 150 or 120)
             if peakSpeed > minimum and math.random(math.ceil(peakSpeed)) > threshold then
-                if harness then TriggerServerEvent('seatbelt:DoHarnessDamage', harnessUses, {slot=false})
-                else eject(ped) end
+                if harness then
+                    TriggerServerEvent('seatbelt:DoHarnessDamage', harnessUses, { slot = false })
+                else
+                    eject(ped)
+                end
             end
             damageDone = true
             SetVehicleEngineOn(vehicle, false, true, true)
@@ -239,7 +260,9 @@ if setFrameActive and not vehicle then
 end
 AddEventHandler('QBCore:Client:OnPlayerUnload', reset)
 AddEventHandler('onClientResourceStop', function(resource)
-    if resource ~= GetCurrentResourceName() then return end
+    if resource ~= GetCurrentResourceName() then
+        return
+    end
     if busy then
         Kora.progressbar.cancel()
         if harnessConfig.lockInventory == true then

@@ -11,15 +11,32 @@ end
 -- Registered on first use and paused whenever nothing needs reasserting, so a
 -- cleared override stops costing a per-frame resume.
 local function schedule()
-    if setFrameActive then setFrameActive(needsFrame()); return end
-    if not needsFrame() then return end
+    if setFrameActive then
+        setFrameActive(needsFrame())
+        return
+    end
+    if not needsFrame() then
+        return
+    end
     setFrameActive = Small.onFrame(function()
-        for index = 1, #hidden do HideHudComponentThisFrame(hidden[index]) end
-        if ammoTouched then DisplayAmmoThisFrame(displayAmmo) end
-        if density.parked then SetParkedVehicleDensityMultiplierThisFrame(density.parked) end
-        if density.vehicle then SetVehicleDensityMultiplierThisFrame(density.vehicle) end
-        if density.multiplier then SetRandomVehicleDensityMultiplierThisFrame(density.multiplier) end
-        if density.peds then SetPedDensityMultiplierThisFrame(density.peds) end
+        for index = 1, #hidden do
+            HideHudComponentThisFrame(hidden[index])
+        end
+        if ammoTouched then
+            DisplayAmmoThisFrame(displayAmmo)
+        end
+        if density.parked then
+            SetParkedVehicleDensityMultiplierThisFrame(density.parked)
+        end
+        if density.vehicle then
+            SetVehicleDensityMultiplierThisFrame(density.vehicle)
+        end
+        if density.multiplier then
+            SetRandomVehicleDensityMultiplierThisFrame(density.multiplier)
+        end
+        if density.peds then
+            SetPedDensityMultiplierThisFrame(density.peds)
+        end
         if density.scenario then
             SetScenarioPedDensityMultiplierThisFrame(density.scenario, density.scenario)
         end
@@ -27,12 +44,18 @@ local function schedule()
 end
 
 local function components(value)
-    if type(value) == 'number' then value = { value } end
-    if type(value) ~= 'table' then return {} end
+    if type(value) == 'number' then
+        value = { value }
+    end
+    if type(value) ~= 'table' then
+        return {}
+    end
     local list = {}
     for index = 1, #value do
         local id = value[index]
-        if type(id) ~= 'number' or id < 0 or id % 1 ~= 0 then return {} end
+        if type(id) ~= 'number' or id < 0 or id % 1 ~= 0 then
+            return {}
+        end
         list[#list + 1] = id
     end
     return list
@@ -62,34 +85,50 @@ end
 
 local function getDisableHudComponents()
     local copy = {}
-    for index = 1, #hidden do copy[index] = hidden[index] end
+    for index = 1, #hidden do
+        copy[index] = hidden[index]
+    end
     return copy
 end
 
 local densityTypes = { parked = true, vehicle = true, multiplier = true, peds = true, scenario = true }
 
 local function decorSet(kind, value)
-    if not densityTypes[kind] then return end
-    if value ~= nil and (type(value) ~= 'number' or value < 0 or value > 1) then return end
+    if not densityTypes[kind] then
+        return
+    end
+    if value ~= nil and (type(value) ~= 'number' or value < 0 or value > 1) then
+        return
+    end
     density[kind] = value
     schedule()
 end
 
 local function setDisplayAmmo(value)
-    if type(value) ~= 'boolean' then return end
+    if type(value) ~= 'boolean' then
+        return
+    end
     displayAmmo, ammoTouched = value, true
     schedule()
 end
 
-local function getDisplayAmmo() return displayAmmo end
+local function getDisplayAmmo()
+    return displayAmmo
+end
 
 local function getHandsup()
     return IsEntityPlayingAnim(Kora.cache.ped(), 'missminuteman_1ig_2', 'handsup_base', 3) == true
 end
 
-for name, handler in pairs({ DecorSet = decorSet, addDisableHudComponents = addDisableHudComponents,
-    removeDisableHudComponents = removeDisableHudComponents, getDisableHudComponents = getDisableHudComponents,
-    setDisplayAmmo = setDisplayAmmo, getDisplayAmmo = getDisplayAmmo, getHandsup = getHandsup }) do
+for name, handler in pairs({
+    DecorSet = decorSet,
+    addDisableHudComponents = addDisableHudComponents,
+    removeDisableHudComponents = removeDisableHudComponents,
+    getDisableHudComponents = getDisableHudComponents,
+    setDisplayAmmo = setDisplayAmmo,
+    getDisplayAmmo = getDisplayAmmo,
+    getHandsup = getHandsup,
+}) do
     exports(name, handler)
     Kora.compat.provideExport('qb-smallresources', name, handler)
 end
