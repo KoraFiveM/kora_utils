@@ -1,5 +1,7 @@
 RegisterNetEvent('kora_utils:blacklist:vehicleBlocked', function()
-    if not Config.blacklist.notifyOnVehicleBlock then return end
+    if not Config.blacklist.notifyOnVehicleBlock then
+        return
+    end
     Kora.notify.send({
         title = Kora.lang('vehicle_blacklist'),
         message = Kora.lang('vehicle_blocked'),
@@ -9,10 +11,14 @@ end)
 
 local blacklistedWeapons = Small.hashSet(Config.blacklist.weapons)
 
-if not next(blacklistedWeapons) then return end
+if not next(blacklistedWeapons) then
+    return
+end
 
 local function enforceWeaponBlacklist(weapon)
-    if not blacklistedWeapons[weapon] then return end
+    if not blacklistedWeapons[weapon] then
+        return
+    end
 
     RemoveWeaponFromPed(Kora.cache.ped(), weapon)
 

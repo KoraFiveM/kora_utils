@@ -9,14 +9,18 @@ local frameThreadRunning = false
 -- a task starts it again. It begins with Wait(0) so tasks only ever run on the
 -- frame loop, never synchronously inside whichever caller resumed them.
 local function startFrameThread()
-    if frameThreadRunning or #frameTasks == 0 then return end
+    if frameThreadRunning or #frameTasks == 0 then
+        return
+    end
     frameThreadRunning = true
     CreateThread(function()
         while true do
             Wait(0)
             local tasks = frameTasks
             local count = #tasks
-            if count == 0 then break end
+            if count == 0 then
+                break
+            end
             for i = 1, count do
                 tasks[i]()
             end
@@ -39,15 +43,23 @@ function Small.onFrame(fn)
     local active = false
     local function setActive(enabled)
         enabled = enabled ~= false
-        if enabled == active then return end
+        if enabled == active then
+            return
+        end
         active = enabled
         local tasks = {}
         for i = 1, #frameTasks do
-            if frameTasks[i] ~= fn then tasks[#tasks + 1] = frameTasks[i] end
+            if frameTasks[i] ~= fn then
+                tasks[#tasks + 1] = frameTasks[i]
+            end
         end
-        if enabled then tasks[#tasks + 1] = fn end
+        if enabled then
+            tasks[#tasks + 1] = fn
+        end
         frameTasks = tasks
-        if enabled then startFrameThread() end
+        if enabled then
+            startFrameThread()
+        end
     end
     setActive(true)
     return setActive
@@ -61,7 +73,7 @@ local buckets = {}
 ---@param ms integer Interval in milliseconds. Features sharing an interval share one thread.
 ---@param fn fun()
 function Small.onInterval(ms, fn)
-    assert(type(ms) == "number" and ms > 0, "Small.onInterval: ms must be a positive number")
+    assert(type(ms) == 'number' and ms > 0, 'Small.onInterval: ms must be a positive number')
 
     local bucket = buckets[ms]
 
@@ -99,7 +111,9 @@ local spawnWatcherStarted = false
 function Small.onSpawn(fn)
     spawnHandlers[#spawnHandlers + 1] = fn
 
-    if spawnWatcherStarted then return end
+    if spawnWatcherStarted then
+        return
+    end
     spawnWatcherStarted = true
 
     local function fireAll()
@@ -111,21 +125,27 @@ function Small.onSpawn(fn)
         end
     end
 
-    AddEventHandler("playerSpawned", fireAll)
-    RegisterNetEvent("QBCore:Client:OnPlayerLoaded", fireAll)
+    AddEventHandler('playerSpawned', fireAll)
+    RegisterNetEvent('QBCore:Client:OnPlayerLoaded', fireAll)
 
     local lastPed, pendingPed = 0, nil
     local function pedChanged(ped)
-        if not ped or ped == 0 or ped == lastPed then return end
+        if not ped or ped == 0 or ped == lastPed then
+            return
+        end
         if DoesEntityExist(ped) then
             lastPed, pendingPed = ped, nil
             CreateThread(fireAll)
             return
         end
-        if pendingPed == ped then return end
+        if pendingPed == ped then
+            return
+        end
         pendingPed = ped
         CreateThread(function()
-            while pendingPed == ped and not DoesEntityExist(ped) do Wait(1000) end
+            while pendingPed == ped and not DoesEntityExist(ped) do
+                Wait(1000)
+            end
             if pendingPed == ped then
                 pendingPed = nil
                 pedChanged(ped)
@@ -139,6 +159,8 @@ function Small.onSpawn(fn)
     end
     watchPed()
     AddEventHandler('onClientResourceStart', function(resource)
-        if resource == 'kora_lib' then watchPed() end
+        if resource == 'kora_lib' then
+            watchPed()
+        end
     end)
 end

@@ -1,4 +1,6 @@
-if not Config.idleCamera.disable then return end
+if not Config.idleCamera.disable then
+    return
+end
 
 Small.onInterval(Config.idleCamera.interval, function()
     InvalidateIdleCam()

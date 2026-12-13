@@ -7,7 +7,9 @@ Small = Small or {}
 ---@param value string|integer
 ---@return integer
 function Small.hash(value)
-    if type(value) == "number" then return value end
+    if type(value) == 'number' then
+        return value
+    end
     return joaat(value)
 end
 
@@ -18,7 +20,9 @@ end
 ---@return table<integer, true> set
 function Small.hashSet(list)
     local set = {}
-    if not list then return set end
+    if not list then
+        return set
+    end
     for i = 1, #list do
         set[Small.hash(list[i])] = true
     end
