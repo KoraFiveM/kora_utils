@@ -258,7 +258,7 @@ end)
 if setFrameActive and not vehicle then
     setFrameActive(false)
 end
-AddEventHandler('QBCore:Client:OnPlayerUnload', reset)
+RegisterNetEvent('QBCore:Client:OnPlayerUnload', reset)
 AddEventHandler('onClientResourceStop', function(resource)
     if resource ~= GetCurrentResourceName() then
         return
