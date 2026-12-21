@@ -8,12 +8,18 @@ end
 local function run(job, time)
     local ok, err = pcall(job.cb, time.day, time.hour, time.min)
     if not ok then
-        Kora.logging.error('timedjobs.callback_failed', 'Timed job callback errored', { owner = job.owner, error = tostring(err) })
+        Kora.logging.error(
+            'timedjobs.callback_failed',
+            'Timed job callback errored',
+            { owner = job.owner, error = tostring(err) }
+        )
     end
 end
 
 local function start()
-    if running then return end
+    if running then
+        return
+    end
     running = true
     CreateThread(function()
         while true do
@@ -21,9 +27,13 @@ local function start()
             local time = clock()
             local due = {}
             for _, job in pairs(jobs) do
-                if job.hour == time.hour and job.min == time.min then due[#due + 1] = job end
+                if job.hour == time.hour and job.min == time.min then
+                    due[#due + 1] = job
+                end
             end
-            for index = 1, #due do run(due[index], time) end
+            for index = 1, #due do
+                run(due[index], time)
+            end
         end
     end)
 end
@@ -41,21 +51,28 @@ end
 
 local function forceRunTimedJob(id)
     local job = jobs[id]
-    if job then run(job, clock()) end
+    if job then
+        run(job, clock())
+    end
 end
 
 local function stopTimedJob(id)
     jobs[id] = nil
 end
 
-for name, handler in pairs({ CreateTimedJob = createTimedJob, ForceRunTimedJob = forceRunTimedJob,
-    StopTimedJob = stopTimedJob }) do
+for name, handler in pairs({
+    CreateTimedJob = createTimedJob,
+    ForceRunTimedJob = forceRunTimedJob,
+    StopTimedJob = stopTimedJob,
+}) do
     exports(name, handler)
     Kora.compat.provideExport('qb-smallresources', name, handler)
 end
 
 AddEventHandler('onResourceStop', function(resource)
     for id, job in pairs(jobs) do
-        if job.owner == resource then jobs[id] = nil end
+        if job.owner == resource then
+            jobs[id] = nil
+        end
     end
 end)

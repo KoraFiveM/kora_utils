@@ -17,8 +17,8 @@ Config.vehicleRewards = {
 Config.wantedLevel = {
     disable = true,
     -- Toggles: true = that AI service is switched off, false = stock GTA behaviour.
-    disablePolice = true,    -- AI police (cars, helicopters, SWAT, roadblocks, boats, army, gangs, bikers)
-    disableFire = true,      -- AI fire department
+    disablePolice = true, -- AI police (cars, helicopters, SWAT, roadblocks, boats, army, gangs, bikers)
+    disableFire = true, -- AI fire department
     disableAmbulance = true, -- AI ambulance / paramedics
     interval = 2000,
     hideHudStar = false,
@@ -68,15 +68,24 @@ Config.blacklist = {
     notifyOnStrip = true,
 
     vehicles = {
-        'rhino', 'lazer', 'hydra', 'savage', 'buzzard',
-        'oppressor', 'oppressor2', 'scramjet', 'deluxo', 'insurgent',
-        'blimp', 'blimp2', 'blimp3',
+        'rhino',
+        'lazer',
+        'hydra',
+        'savage',
+        'buzzard',
+        'oppressor',
+        'oppressor2',
+        'scramjet',
+        'deluxo',
+        'insurgent',
+        'blimp',
+        'blimp2',
+        'blimp3',
     },
 
     notifyOnVehicleBlock = true,
 
-    peds = {
-    },
+    peds = {},
 }
 
 Config.worldDepop = {
@@ -103,4 +112,6 @@ Config.seatbelt = {
     },
 }
 
-if Kora and Kora.config and Kora.config.adopt then Config = Kora.config.adopt(Config) end
+if Kora and Kora.config and Kora.config.adopt then
+    Config = Kora.config.adopt(Config)
+end
